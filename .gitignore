@@ -1,26 +1,50 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-.env
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
 
-# Local render outputs (never commit these)
+# Local config and secrets
+.env
+shortsmith.toml
+shortsmith.yaml
+shortsmith.yml
+*service_account*.json
+*_key.json
+pexels_api_key.txt
+
+# Working directories and render output
+workdir/
 output/
-audio/
-queues/
-keywords_cache/
-assets/
-caption_cache/
-done_queues/
+.smoke/
+cache/
 *.mp4
+*.mov
 *.mp3
 *.wav
+*.m4a
 
-# API keys (use GitHub Secrets instead)
-pexels_api_key.txt
-service_account.json
-*_key.json
+# Media you drop in locally
+media/
+music/
+
+# Editor / tooling local state
+.claude/settings.local.json
+.idea/
+.vscode/
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Examples ship their own configs; don't ignore those
+!examples/**/*.toml
+!examples/**/*.json

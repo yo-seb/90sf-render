@@ -1,0 +1,22 @@
+# Normalise line endings so the repo is identical on Linux, macOS and Windows.
+# Without this, contributors on Windows commit CRLF and `ruff format --check`
+# fails in CI on the very next push.
+* text=auto eol=lf
+
+# Binary assets must never be touched.
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.mp4   binary
+*.mov   binary
+*.mp3   binary
+*.wav   binary
+*.m4a   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+
+# Keep diffs readable for generated/vendored text.
+fonts/OFL.txt text eol=lf

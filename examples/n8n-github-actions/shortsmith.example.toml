@@ -1,0 +1,32 @@
+# Config for an unattended CI render.
+# Secrets come from the environment (SHORTSMITH_*), never from this file.
+
+[providers]
+order = ["pexels"]
+# Padding keywords for when the supplied plan is shorter than the audio.
+# Set these to something that fits your channel's subject.
+fallback_keywords = [
+    "city timelapse",
+    "person working laptop",
+    "sunrise over buildings",
+]
+
+[transcription]
+backend = "faster-whisper"
+model = "small"
+device = "cpu"
+compute_type = "int8"
+
+[captions]
+font_candidates = ["fonts/Montserrat-BlackItalic.ttf"]
+
+[watermark]
+text = ""   # e.g. "@yourhandle"
+
+[video]
+width = 1080
+height = 1920
+fps = 30
+# Runners have 2-4 cores; "faster" trades a little size for wall-clock time.
+preset = "faster"
+threads = 4
