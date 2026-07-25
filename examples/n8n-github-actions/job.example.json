@@ -1,0 +1,17 @@
+{
+  "event_type": "render_job",
+  "client_payload": {
+    "name": "ep-014",
+    "title": "Compound Interest, Explained",
+    "description": "The one chart that makes starting early obvious.",
+    "tags": ["#investing", "#personalfinance"],
+    "audio_file_id": "1AbCdEfGhIjKlMnOpQrStUvWxYz",
+    "keywords": ["coffee shop morning", "stock market chart"],
+    "visual_plan": [
+      { "start": 0.0, "end": 4.5, "keyword": "coffee shop morning" },
+      { "start": 4.5, "end": 9.0, "keyword": "stock market chart rising" },
+      { "start": 9.0, "end": 13.5, "keyword": "person counting money" },
+      { "start": 13.5, "end": 18.0, "keyword": "calendar pages turning" }
+    ]
+  }
+}
