@@ -18,7 +18,8 @@ import json
 import random
 import shutil
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 from shortsmith.config import Config
 from shortsmith.models import MediaAsset, MediaCandidate, MediaKind
@@ -134,7 +135,7 @@ class AssetResolver:
             return None
 
         if candidate.url.startswith("file://"):
-            source = Path(unquote(urlparse(candidate.url).path.lstrip("/")))
+            source = local_path_from_uri(candidate.url)
             if not source.exists():
                 self.used.discard(str(path))
                 return None
@@ -206,6 +207,19 @@ class AssetResolver:
             self.index_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         except OSError as exc:  # a read-only cache dir must not fail the render
             log.warning("could not update asset cache index: %s", exc)
+
+
+def local_path_from_uri(uri: str) -> Path:
+    """Convert a ``file://`` URI back to a local path, on any platform.
+
+    Hand-rolling this is a trap. ``urlparse("file:///tmp/a.mp4").path`` gives
+    ``/tmp/a.mp4``, which is already correct on POSIX, but the Windows form
+    ``file:///C:/a.mp4`` gives ``/C:/a.mp4`` and needs the leading slash
+    dropped. Stripping it unconditionally turns every POSIX absolute path into
+    a relative one. ``url2pathname`` is platform-aware and also handles the
+    percent-decoding, so paths with spaces survive the round trip.
+    """
+    return Path(url2pathname(urlparse(uri).path))
 
 
 def _suffix_for(candidate: MediaCandidate) -> str:

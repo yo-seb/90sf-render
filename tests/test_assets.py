@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from shortsmith.assets import AssetResolver
+from shortsmith.assets import AssetResolver, local_path_from_uri
 from shortsmith.models import MediaCandidate, MediaKind
 from shortsmith.providers.local import LocalProvider
 
@@ -45,6 +45,32 @@ def make_media(tmp_path, names):
         path.write_bytes(b"\0" * 20_000)
         paths.append(path)
     return paths
+
+
+def test_file_uri_round_trips_to_the_same_path(tmp_path):
+    """Regression: the URI -> path conversion must work on POSIX and Windows.
+
+    Stripping the leading slash makes Windows' ``/C:/x`` correct but silently
+    turns POSIX' ``/tmp/x`` into a relative path that resolves to nothing.
+    """
+    original = (tmp_path / "clip.mp4").resolve()
+    original.write_bytes(b"\0")
+
+    recovered = local_path_from_uri(original.as_uri())
+
+    assert recovered == original
+    assert recovered.is_absolute()
+    assert recovered.exists()
+
+
+def test_file_uri_round_trips_with_awkward_characters(tmp_path):
+    """Percent-decoding has to happen too — stock filenames contain spaces."""
+    directory = tmp_path / "my media"
+    directory.mkdir()
+    original = (directory / "city skyline #1.mp4").resolve()
+    original.write_bytes(b"\0")
+
+    assert local_path_from_uri(original.as_uri()) == original
 
 
 def test_resolves_a_candidate_to_a_local_file(tmp_path, config):
